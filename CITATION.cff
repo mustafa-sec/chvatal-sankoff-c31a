@@ -3,6 +3,7 @@ message: "Please cite this release when using the certificate or its verificatio
 type: software
 title: "A certified deterministic lower bound for the binary Chvátal–Sankoff constant"
 version: "1.0.0"
+doi: 10.5281/zenodo.24841988
 date-released: '2026-12-04'
 authors:
   - family-names: Ahmed

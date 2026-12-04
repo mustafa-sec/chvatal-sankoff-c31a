@@ -4,6 +4,8 @@ For two independent fair binary strings of equal length, the limiting expected l
 
 **Author** Mustafa Ahmed · **Affiliation** Independent Researcher · [ORCID 0009-0006-7874-8328](https://orcid.org/0009-0006-7874-8328) · [Canonical repository](https://github.com/mustafa-sec/chvatal-sankoff-c31a)
 
+[Zenodo preprint and source archive for v1.0.0](https://doi.org/10.5281/zenodo.24841988)
+
 ## What Lean proves
 
 Let `M(n)` be the sum of ordinary LCS lengths over the ordered pairs of binary strings of length `n`. For every pair of natural numbers `a,b` satisfying `8192a < 6497b`, the inequality `an 4^n < b M(n)` holds for every sufficiently large `n`. The rational-cut theorem is [Conclusion.binaryChvatalSankoff](Limit.lean). [Optimality.lean](Optimality.lean) identifies the computed LCS with the maximum over common subsequences.
