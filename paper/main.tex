@@ -1,4 +1,9 @@
 \documentclass[11pt,letterpaper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
 \usepackage[letterpaper,left=1.08in,right=1.08in,top=0.90in,bottom=0.90in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage{xcolor}
@@ -22,6 +27,7 @@
   \vspace{13pt}{\large Mustafa Ahmed}\par
   Independent Researcher \quad
   \href{https://orcid.org/0009-0006-7874-8328}{ORCID 0009-0006-7874-8328}\par
+  \url{https://github.com/mustafa-sec/chvatal-sankoff-c31a}\par
   \vspace{3pt}4 December 2026
 \end{center}
 \begin{abstract}

@@ -29,3 +29,14 @@ fun n => Strike.wordMass n fun x => Strike.wordMass n fun y => ↑(Strike.lcs x 
 'exceedsPublishedLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 PASS: numerical certificate, Lean proof replay and axiom audit.
+
+Release signoff on 4 December 2026
+CPython 3.9.6 ran python3 verify.py with default arguments against the witness identified above.
+scalar vs bit-vector transitions: 10920
+Python certificate replay: states=100002 min=6497 max=6502
+Python exhaustive replay: states=536870912 violations=0 tighter_violations=39479 X_actions=445476442
+The default verifier exited with status 0.
+CPython 3.9.6 also passed all 16,384 padded tape pairs and 2,401 exact sign cubes in finite_test.py.
+The Lean sources, toolchain pin and build driver match the clean replay above.
+pdfLaTeX and BibTeX (TeX Live 2026) produced five pages with all six citations resolved.
+The repository URL appears on page 1 as searchable text and as an active link.

@@ -9,6 +9,8 @@ import random
 import struct
 from pathlib import Path
 
+from popcount import popcount
+
 
 def bits(word, width):
     return [(word >> col) & 1 for col in range(width)]
@@ -45,7 +47,7 @@ def check_transitions():
     def walk(window, queue, s, bank, xs, ys, depth):
         assert bank <= lcs(xs, ys)
         for j in range(len(window)+1):
-            assert bank + (s % (1 << j)).bit_count() <= lcs(xs+window[:j], ys)
+            assert bank + popcount(s % (1 << j)) <= lcs(xs+window[:j], ys)
         if not depth:
             return
         for bit in (0, 1):
@@ -69,7 +71,7 @@ def verify(path, w, h, q, lower, samples):
             if x >= n//2:
                 x, y = n-1-x, k-1-y
             off = 2*((x*k+y)*n+s)
-            return struct.unpack_from('<h',data,off)[0]+q*s.bit_count()//2
+            return struct.unpack_from('<h',data,off)[0]+q*popcount(s)//2
         low, high = None,None
         for index in indices:
             row, s = divmod(index,n)

@@ -3,6 +3,8 @@ from functools import lru_cache
 import mmap
 from pathlib import Path
 
+from popcount import popcount
+
 WIDTH = 14
 N = 1 << WIDTH
 Q = 8192
@@ -13,7 +15,7 @@ GUARD = ONES << (LANE-1)
 LOW = tuple(ALL // ((1 << (LANE*(1 << j))) + 1) for j in range(WIDTH))
 HIGH = tuple(ALL ^ low for low in LOW)
 SIGN = bytes(i ^ 128 for i in range(256))
-OFFSET = int.from_bytes(b''.join((4096*s.bit_count()).to_bytes(4,'little') for s in range(N)), 'little')
+OFFSET = int.from_bytes(b''.join((4096*popcount(s)).to_bytes(4,'little') for s in range(N)), 'little')
 
 def shifted_profiles(action_sum):
     # Each old profile s uses successor s//2. Only the low half is read.
@@ -65,9 +67,9 @@ def verify(path):
                 # Biased potentials fit in 17 bits. These guarded subtractions
                 # cannot borrow from the next lane, even at the tighter target.
                 dx,dy = GUARD+move_x-target, GUARD+move_y-target
-                failures += N - ((dx | dy) & GUARD).bit_count()
-                tighter_failures += N - (((dx-ONES) | (dy-ONES)) & GUARD).bit_count()
-                x_choices += ((GUARD+move_x-move_y) & GUARD).bit_count()
+                failures += N - popcount((dx | dy) & GUARD)
+                tighter_failures += N - popcount(((dx-ONES) | (dy-ONES)) & GUARD)
+                x_choices += popcount((GUARD+move_x-move_y) & GUARD)
         row.cache_clear()
     if (failures,tighter_failures,x_choices) != (0,39479,445476442):
         raise ValueError((failures,tighter_failures,x_choices))
