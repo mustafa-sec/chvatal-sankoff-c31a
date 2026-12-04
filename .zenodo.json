@@ -1,0 +1,28 @@
+{
+  "title": "A certified deterministic lower bound for the binary Chvátal–Sankoff constant",
+  "upload_type": "software",
+  "description": "Lean 4.36.0 sources, a deterministic certificate generator, exhaustive C++ and Python verifiers, and a preprint establishing 6497/8192 as a lower bound for the binary Chvátal–Sankoff constant.",
+  "creators": [
+    {
+      "name": "Ahmed, Mustafa",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-7874-8328"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "longest common subsequence",
+    "probabilistic combinatorics",
+    "formal verification",
+    "Lean"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mustafa-sec/chvatal-sankoff-c31a",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}

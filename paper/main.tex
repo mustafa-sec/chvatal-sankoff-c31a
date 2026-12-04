@@ -1,0 +1,266 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=0.90in,bottom=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,59,80}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A certified deterministic lower bound for the binary Chvátal-Sankoff constant},pdfauthor={Mustafa Ahmed}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\LCS}{\operatorname{LCS}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\CS}{C_{31a}}
+\newcommand{\file}[1]{\texttt{#1}}
+\setlength{\parskip}{3pt plus 0.5pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+  {\Large\bfseries A certified deterministic lower bound for the\par}
+  \vspace{3pt}{\Large\bfseries binary Chvátal--Sankoff constant\par}
+  \vspace{13pt}{\large Mustafa Ahmed}\par
+  Independent Researcher \quad
+  \href{https://orcid.org/0009-0006-7874-8328}{ORCID 0009-0006-7874-8328}\par
+  \vspace{3pt}4 December 2026
+\end{center}
+\begin{abstract}
+For two independent uniform binary strings of length \(n\), let \(L_n\)
+be the length of a longest common subsequence. We prove that the limit
+of \(\E L_n/n\) is at least \(6497/8192=0.7930908203125\). The proof
+uses a finite dynamic programming frontier and an integer potential on
+\(2^{29}\) symmetry-reduced states. Its read policy chooses a tape before
+observing the next letter. A second-moment argument bounds the cost of
+converting unequal tape consumption into an equal-length comparison.
+Lean checks the rational lower bound on the ordinary expected LCS.
+\end{abstract}
+
+\section{Result and comparison}
+Write \(L(x,y)\) for the largest length of a word obtainable by deleting
+symbols from each of \(x,y\) while preserving order. If \(X,Y\) are
+independent infinite strings of independent fair bits, put
+\(L_n=L(X_{1:n},Y_{1:n})\). Concatenating subsequences gives
+\(\E L_{n+m}\geq \E L_n+\E L_m\). Since \(0\leq L_n\leq n\), the
+normalized expectations have a limit \(\CS\) \cite{chvatal1975}.
+
+\begin{theorem}\label{thm:main}
+For independent uniform binary inputs,
+\[
+                 \CS\ \geq\ \frac{6497}{8192}=0.7930908203125.
+\]
+\end{theorem}
+
+Dančík studied finite-state matching policies \cite{dancik1994}.
+Lueker raised the binary lower bound to \(0.788071\) \cite{lueker2009}.
+Heineman and coauthors obtained \(0.792665992\) \cite{heineman2024}.
+Theorem~\ref{thm:main} exceeds the last number by exactly
+\(0.0004248283125\). A Monte Carlo study reports \(0.79970\) with a
+Hoeffding confidence correction \cite{archivara2026}. A 2026 thesis
+reports \(0.7964\) by windowed dynamic programming \cite{iukachev2026}.
+Our numerical comparison is with the published 2024 bound. The exact
+binary constant remains open.
+
+\newpage
+\section{A moving frontier with attainable scores}
+Choose an active tape \(X\) and a passive tape \(Y\). The machine stores
+a window \(u=(u_1,\ldots,u_W)\) of active bits, a queue of \(h\) passive
+bits, and horizontal differences \(d_j\in\{0,1\}\) for \(1\leq j\leq W\).
+Here \((W,h)=(14,2)\). Let \(x,y\) be the prefixes retired from the
+active window and processed from the passive queue, respectively.
+The banked score \(b\) and the frontier determine the row
+\[
+          F(0)=b,\qquad F(j)=b+\sum_{i=1}^j d_i .
+\]
+Initial buffering draws \(W+h\) letters. Every entry of the initial row
+is zero. The banked score need not be part of the state used to choose
+an action.
+
+\begin{lemma}\label{lem:front}
+For every reachable row and every \(0\leq j\leq W\), the pair
+\((xu_1\cdots u_j,y)\) admits a common subsequence of length \(F(j)\).
+\end{lemma}
+\begin{proof}
+On an active move, retire \(u_1\), credit \(d_1\) to the bank, shift
+the remaining differences left, and append a fresh active letter with
+difference zero. An old witness proves each retained entry. At the new
+right edge the same witness skips the appended letter.
+
+On a passive move, process the queue head \(v\), advance the queue, and
+append one fresh passive letter. Leave \(G(0)=F(0)\) and set
+\begin{equation}\label{eq:row}
+ G(j)=\max\bigl\{G(j-1),\ F(j),\ F(j-1)+\mathbf{1}_{u_j=v}\bigr\}.
+\end{equation}
+The first two alternatives skip the last active or passive letter. A
+diagonal match appends the common letter to the old witness. An
+unmatched diagonal can use that witness unchanged. Each candidate
+therefore has a witness, as does the maximum.
+
+For completeness let \(c=G(j-1)-F(j-1)\), \(d=F(j)-F(j-1)\) and
+\(e=\mathbf{1}_{u_j=v}\). The gain over the old diagonal is
+\(z=\max(c,d,e)\). The new horizontal difference is \(z-c\), and
+the next vertical difference is \(z-d\). Starting with \(c=0\),
+these two differences are always bits. This proves closure of the
+state representation and the assertion by induction.
+\end{proof}
+
+The lemma is columnwise. Witnesses attaining the scores in adjacent
+columns may use different matches. The left boundary certifies a
+subsequence in the two retired prefixes, even when both buffers are
+discarded. This distinction permits a frontier of attainable lengths
+without requiring an irrevocable output string.
+
+\paragraph{Symmetry.}
+Describe windows in active and passive coordinates. Exchanging physical
+tapes toggles the orientation. Complementing all letters preserves
+equality tests and all differences. Fixing the orientation and setting
+the top active bit to zero selects one state in each four-state orbit.
+The number of
+canonical states is \(2^{1+14+2+14}/4=2^{29}\).
+
+\newpage
+\section{An exact Bellman certificate}
+Let \(s_{a,i}\) be the successor after choosing action \(a\in\{X,Y\}\)
+and then receiving the fresh bit \(i\). The reward \(r_X(s)=d_1\) or
+\(r_Y(s)=0\) is determined before the draw. In particular, a choice
+between the two expected continuations can be implemented from the
+current state. It requires no information from the unread letters.
+
+Set \(p=6497\) and \(q=8192\). For the integer potential \(V\), write
+\begin{align}
+ D_a(s)&=2q r_a(s)+V(s_{a,0})+V(s_{a,1})-2V(s),\label{eq:drift}\\
+ B(s)&=\max\{D_X(s),D_Y(s)\}.\nonumber
+\end{align}
+The policy chooses the maximizing action, taking \(X\) on a tie. The
+certificate is the finite proposition \(B(s)\geq p\) for every state.
+It can be checked using integer additions, comparisons and the
+successor maps. A fixed-point value iteration proposed the table.
+The proof uses only the saved table's verified inequality.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Exact value \\
+\midrule
+Canonical rows \(\times\) profiles & \(32{,}768\times16{,}384\) \\
+Smallest and largest \(B(s)\) & \(6{,}497\) and \(6{,}503\) \\
+Smallest and largest \(V(s)\) & \(-12{,}999\) and \(80{,}806\) \\
+Active and passive choices & \(445{,}476{,}442\) and \(91{,}394{,}470\) \\
+Violations if \(p\) is raised to \(6498\) & \(39{,}479\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:block}
+For a block of \(H\) transitions started on fresh buffers, the banked
+score \(R\) satisfies
+\[
+            \E R \geq \frac{Hp}{2q}-\frac{\osc(V)}{q},
+   \qquad \osc(V)=\max_s V(s)-\min_s V(s).
+\]
+The block reads exactly \(L=H+16\) bits across the two tapes.
+\end{lemma}
+\begin{proof}
+Conditional on the previous history, the chosen tape has an independent
+fair next bit. Rearranging~\eqref{eq:drift} gives
+\(q\E[r_a\mid s]+\E[V(s')\mid s]-V(s)\geq p/2\).
+Summing these inequalities cancels all intermediate potentials. The
+final potential minus the initial potential is at most \(\osc(V)\).
+The initial buffers cost 16 reads and each transition costs one.
+\end{proof}
+
+Conversely, \(B(s)\leq6503\) bounds both available actions. Telescoping
+in the other direction caps the asymptotic expected banked reward
+divided by half the total number of reads at \(6503/8192\). This upper
+estimate applies to the restricted machine only.
+
+\newpage
+\section{From adaptive reads to equal lengths}
+Fix \(H\) and an even positive integer \(t\). Run \(m=t^2\) independent
+blocks. Within each block independently toss a fair coin to determine
+which physical tape is active. Discard both buffers after every block.
+The banked witnesses can then be concatenated in physical tape order.
+
+\paragraph{Law of the transcript.}
+First fix the block orientations. Every next tape choice is determined
+by the transcript so far. On two independent tapes, revealing a bit
+from that tape doubles the number of equiprobable children at this
+node. A transcript that has consumed \(a\) and \(b\) bits fixes exactly
+the respective prefixes, with \(a+b=mL\). On tapes padded to length
+\(mL\), it has exactly \(2^{2mL-a-b}\) compatible completions. Different
+transcripts have disjoint completions because a first differing read
+occurs on the same tape. Thus concatenating independent block
+transcripts has precisely the stopped-prefix law required here.
+
+\paragraph{Imbalance and clipping.}
+Condition on all block transcripts in active and passive coordinates.
+Write \(d_i\) for the difference of the two read counts in block \(i\),
+so \(|d_i|\leq L\). In physical coordinates the total difference is
+\(D=\sum_i \varepsilon_i d_i\), where the \(\varepsilon_i\) are independent
+fair signs. The mixed terms vanish, giving
+\[
+  \E[D^2\mid d_1,\ldots,d_m]=\sum_i d_i^2\leq mL^2,
+       \qquad \E|D|\leq tL .
+\]
+Take \(N=mL/2\), an integer. The longer consumed prefix has length
+\(N+|D|/2\). Removing its last \(|D|/2\) symbols loses at most that
+many positions of the concatenated witness. Extending the shorter
+prefix to \(N\) preserves this clipped witness. This comparison holds
+pointwise on the tapes with the chosen orientations.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:block} in each block and the clipping estimate to
+the ordinary length-\(N\) input pair. Dividing by \(N\) yields
+\begin{equation}\label{eq:finite}
+  \frac{\E L_N}{N} \geq
+  \frac{pH}{q(H+16)}-\frac{2\osc(V)}{q(H+16)}-\frac{1}{t}.
+\end{equation}
+First let even \(t\) tend to infinity with \(H\) fixed. Then let \(H\)
+tend to infinity. The limit of the left side along the first sequence
+is \(\CS\), by superadditivity. The right side approaches \(p/q\).
+\end{proof}
+
+A zero mean for \(D\) alone would give no control of the number of
+matches removed. The second moment is what makes the loss sublinear
+in the total block length. The orientation coins occur inside a proof
+of an expectation inequality. No confidence level enters the bound.
+
+\newpage
+\section{Proof object and reproducibility}
+Let \(M_n\) be the sum of the ordinary LCS lengths over the \(4^n\)
+ordered pairs of length-\(n\) binary strings. The exported Lean theorem
+has the following rational form. For all natural \(a,b\) with
+\(8192a<6497b\), there exists \(n_0\) such that
+\[
+                   a n 4^n < b M_n \qquad(n\geq n_0).
+\]
+In particular it applies to every sufficiently large length. The
+finite estimate supplies one good block length for each strict rational
+cut. Superadditivity then concatenates that block at arbitrary lengths,
+with a remainder shorter than one block. The file \file{Optimality.lean}
+proves that the LCS function attains the maximum over the ordinary
+list subsequences of both inputs.
+
+The released source regenerates the 1 GiB signed residual table.
+A canonical row stores one 16-bit residual per profile. Adding
+\(4096\) times the profile's population count recovers the integer
+potential. The proof packs a biased form into 20-bit lanes and checks
+32,768 row inequalities by kernel reduction. Separate lemmas show
+that each lane comparison is valid and selects the scalar successor
+from~\eqref{eq:row}. The formal finite estimate uses the conservative
+oscillation bound \(1{,}048{,}576\). The measured oscillation
+\(93{,}805\) gives the same limiting fraction.
+
+Run \file{./verify\_all.sh} with Lean 4.36.0, Python and a C++17
+compiler. The script regenerates the table, checks its digest, replays
+all states, and rebuilds the proof through the rational-cut theorem.
+The mathematical modules use Lean's core library. The generators use
+Lean's compiler API to submit proof terms to the kernel. The final
+axiom inventory consists of propositional extensionality, classical
+choice and quotient soundness.
+
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

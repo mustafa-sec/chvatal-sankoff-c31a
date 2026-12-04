@@ -1,0 +1,14 @@
+.lake/
+kernel/
+scratch/
+results/
+__pycache__/
+*.py[cod]
+*.olean
+*.i16
+.DS_Store
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

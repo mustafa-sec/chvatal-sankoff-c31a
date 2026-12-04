@@ -1,0 +1,42 @@
+name = "Witness"
+version = "1.0.0"
+defaultTargets = ["Witness", "Bridge", "Lanes", "Routing", "Stripes", "Packed", "LCS", "Episodes", "Trace"]
+
+[[lean_lib]]
+name = "Witness"
+
+[[lean_lib]]
+name = "Packed"
+
+[[lean_exe]]
+name = "packRows"
+root = "PackRows"
+
+[[lean_exe]]
+name = "kernelProofs"
+root = "KernelProofs"
+
+[[lean_lib]]
+name = "Lanes"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Routing"
+
+[[lean_lib]]
+name = "Stripes"
+
+[[lean_exe]]
+name = "groupProofs"
+root = "GroupProofs"
+
+[[lean_lib]]
+name = "LCS"
+
+[[lean_lib]]
+name = "Episodes"
+
+[[lean_lib]]
+name = "Trace"

@@ -1,0 +1,31 @@
+Release verification on 4 December 2026
+Command: ./verify_all.sh
+Lean 4.36.0, clean source build
+Proof source scan passed for 36 modules.
+w=14 h=2 states=536870912 iter=85 lo=6497 hi=6503 denom=8192 interval=[0.793090820,0.793823242]
+Witness SHA-256: dbc713014f7449a06236fe42c4bf1751e830ea20e7c99c5cdb5a4bcd684c0925
+states=536870912 X_actions=445476442 min=6497 max=6503 required=6497 q=8192 V_min=-12999 V_max=80806 violations=0
+states=536870912 X_actions=445476442 min=6497 max=6503 required=6498 q=8192 V_min=-12999 V_max=80806 violations=39479
+scalar vs bit-vector transitions: 10920
+Python certificate replay: states=100002 min=6497 max=6502
+Python exhaustive replay: states=536870912 violations=0 tighter_violations=39479 X_actions=445476442
+PASS: 4 orientation schedules, 16,384 padded tape pairs, 2,401 exact sign cubes.
+leanchecker -v replayed all 512 literal modules and all 512 proof modules.
+Each proof module covers 64 rows of 16,384 states.
+All 32 coverage groups and 32 range groups replayed.
+The mathematical replay includes AllRows, TableBounds, Limit and Audit.
+
+'Strike.optimum' depends on axioms: [propext, Quot.sound]
+Conclusion.binaryChvatalSankoff (a b : Nat) (cut : a * 8192 < b * 6497) : Conclusion.EventuallyAbove a b
+def Conclusion.EventuallyAbove : Nat → Nat → Prop :=
+fun a b => ∃ n₀, ∀ (n : Nat), n ≥ n₀ → ↑a * ↑n * 4 ^ n < ↑b * Strike.expectedMass n
+def Strike.expectedMass : Nat → Int :=
+fun n => Strike.wordMass n fun x => Strike.wordMass n fun y => ↑(Strike.lcs x y)
+'Conclusion.binaryChvatalSankoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conclusion.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.localDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'everyPackedRow' depends on axioms: [propext, Quot.sound]
+'Strike.beatsLedger' does not depend on any axioms
+'exceedsPublishedLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: numerical certificate, Lean proof replay and axiom audit.

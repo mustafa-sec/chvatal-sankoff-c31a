@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the certificate or its verification code."
+type: software
+title: "A certified deterministic lower bound for the binary Chvátal–Sankoff constant"
+version: "1.0.0"
+date-released: '2026-12-04'
+authors:
+  - family-names: Ahmed
+    given-names: Mustafa
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0006-7874-8328"
+license: MIT
+repository-code: "https://github.com/mustafa-sec/chvatal-sankoff-c31a"
+keywords:
+  - longest common subsequence
+  - probabilistic combinatorics
+  - formal verification
+  - Lean
